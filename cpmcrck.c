@@ -34,7 +34,7 @@ static unsigned int crc16(unsigned int crc, const unsigned char *buf, size_t cou
 /*}}}*/
 
 /* checksum -- calculate and print the checksum of one CP/M file */ /*{{{*/
-static int checksum(const struct cpmInode *root, const char *name)
+static int checksum(const struct cpmInode *root, const char *name, int legacy)
 {
   struct cpmInode ino;
   struct cpmFile file;
@@ -68,7 +68,8 @@ static int checksum(const struct cpmInode *root, const char *name)
     return 1;
   }
 
-  printf("-)FILE: %s CRC = %02X %02X\n",name+2,(crc>>8)&0xff,crc&0xff);
+  if (legacy) printf("-)FILE: %s CRC = %02X %02X\n",name+2,(crc>>8)&0xff,crc&0xff);
+  else printf("%s  %04X\n",name+2,crc);
   return 0;
 }
 /*}}}*/
@@ -80,7 +81,7 @@ int main(int argc, char *argv[]) /*{{{*/
   const char *image;
   const char *format;
   const char *devopts=NULL;
-  int uppercase=0;
+  int uppercase=0,legacy=0;
   int c,i,usage=0,exitcode=0;
   struct cpmSuperBlock drive;
   struct cpmInode root;
@@ -90,11 +91,12 @@ int main(int argc, char *argv[]) /*{{{*/
 
   /* parse options */ /*{{{*/
   if (!(format=getenv("CPMTOOLSFMT"))) format=FORMAT;
-  while ((c=getopt(argc,argv,"T:f:uh?"))!=EOF) switch(c)
+  while ((c=getopt(argc,argv,"T:f:ulh?"))!=EOF) switch(c)
   {
     case 'T': devopts=optarg; break;
     case 'f': format=optarg; break;
     case 'u': uppercase=1; break;
+    case 'l': legacy=1; break;
     case 'h':
     case '?': usage=1; break;
   }
@@ -104,7 +106,7 @@ int main(int argc, char *argv[]) /*{{{*/
 
   if (usage)
   {
-    fprintf(stderr,"Usage: %s [-f format] [-T dsktype] [-u] image user:file ...\n",cmd);
+    fprintf(stderr,"Usage: %s [-f format] [-T dsktype] [-u] [-l] image user:file ...\n",cmd);
     exit(1);
   }
   /*}}}*/
@@ -128,7 +130,7 @@ int main(int argc, char *argv[]) /*{{{*/
   }
   for (i=0; i<gargc; ++i)
   {
-    if (checksum(&root,gargv[i])) exitcode=1;
+    if (checksum(&root,gargv[i],legacy)) exitcode=1;
   }
   cpmglobfree(gargv,gargc);
   cpmUmount(&drive);

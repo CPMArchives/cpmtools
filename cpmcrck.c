@@ -69,7 +69,7 @@ static int checksum(const struct cpmInode *root, const char *name, int legacy)
   }
 
   if (legacy) printf("-)FILE: %s CRC = %02X %02X\n",name+2,(crc>>8)&0xff,crc&0xff);
-  else printf("%s  %04X\n",name+2,crc);
+  else printf("%-12s %04X\n",name+2,crc);
   return 0;
 }
 /*}}}*/
@@ -127,6 +127,11 @@ int main(int argc, char *argv[]) /*{{{*/
   {
     fprintf(stderr,"%s: no matching files\n",cmd);
     exitcode=1;
+  }
+  if (!legacy && gargc>0)
+  {
+    printf("%-12s CRCK\n","Name");
+    printf("%-12s ----\n","------------");
   }
   for (i=0; i<gargc; ++i)
   {

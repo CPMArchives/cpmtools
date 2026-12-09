@@ -9,7 +9,6 @@ cpmcrck \- calculate CRCK 3.0 through 4.2 checksums for CP/M files
 .IR format ]
 .RB [ \-T
 .IR libdsk-type ]
-.RB [ \-u ]
 .RB [ \-l ]
 .I image
 .I user:file
@@ -34,7 +33,9 @@ and
 characters may be used as wildcards.
 .PP
 The checksum is calculated over the CP/M file contents, including any
-record padding represented in the directory entry's file size.
+record padding represented in the directory entry's file size.  File names
+are shown in upper-case 8.3 format, with spaces padding the base name to
+eight characters.
 .PP
 By default, each file is printed with its name and four-digit checksum.
 The
@@ -48,8 +49,6 @@ Use the given CP/M disk
 instead of the default format.
 .IP "\fB\-T\fP \fIlibdsk-type\fP[\fB,\fP\fIlibdsk-format\fP]"
 Select a libdsk driver (requires cpmtools built with libdsk support).
-.IP "\fB\-u\fP"
-Show CP/M file names in upper case.
 .IP "\fB\-l\fP"
 Print each checksum in the CRCK listing format.
 .\"}}}

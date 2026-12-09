@@ -6,6 +6,7 @@ Currently it contains:
 o  cpmls - list sorted directory with output similar to ls, DIR, P2DOS
    DIR and CP/M3 DIR[FULL]
 o  cpmcp - copy files from and to CP/M file systems
+o  cpmcrck - calculate CRCK checksums of CP/M files
 o  cpmrm - erase files from CP/M file systems
 o  cpmchmod - change file permissions
 o  cpmchattr - change file attributes

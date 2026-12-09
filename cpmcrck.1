@@ -10,6 +10,7 @@ cpmcrck \- calculate CRCK 3.0 through 4.2 checksums for CP/M files
 .RB [ \-T
 .IR libdsk-type ]
 .RB [ \-u ]
+.RB [ \-l ]
 .I image
 .I user:file
 .RI [ user:file ...]
@@ -34,6 +35,11 @@ characters may be used as wildcards.
 .PP
 The checksum is calculated over the CP/M file contents, including any
 record padding represented in the directory entry's file size.
+.PP
+By default, each file is printed with its name and four-digit checksum.
+The
+.B \-l
+option prints the line in the format used by CRCK.
 .\"}}}
 .SH OPTIONS \"{{{
 .IP "\fB\-f\fP \fIformat\fP"
@@ -44,6 +50,8 @@ instead of the default format.
 Select a libdsk driver (requires cpmtools built with libdsk support).
 .IP "\fB\-u\fP"
 Show CP/M file names in upper case.
+.IP "\fB\-l\fP"
+Print each checksum in the CRCK listing format.
 .\"}}}
 .SH "RETURN VALUE" \"{{{
 Upon successful completion, exit code 0 is returned.  If any file cannot

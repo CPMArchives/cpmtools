@@ -33,6 +33,34 @@ static unsigned int crc16(unsigned int crc, const unsigned char *buf, size_t cou
 }
 /*}}}*/
 
+/* printName -- print a CP/M file name in 8.3 format */ /*{{{*/
+static void printName(const char *name)
+{
+  const char *ext;
+  size_t base;
+  int i;
+
+  ext=strrchr(name,'.');
+  base=ext ? (size_t)(ext-name) : strlen(name);
+  if (base>8) base=8;
+  for (i=0; i<(int)base; ++i) putchar(toupper((unsigned char)name[i]));
+  for (; i<8; ++i) putchar(' ');
+  if (ext)
+  {
+    putchar('.');
+    for (i=0; i<3; ++i)
+    {
+      if (ext[i+1]) putchar(toupper((unsigned char)ext[i+1]));
+      else putchar(' ');
+    }
+  }
+  else
+  {
+    for (i=0; i<4; ++i) putchar(' ');
+  }
+}
+/*}}}*/
+
 /* checksum -- calculate and print the checksum of one CP/M file */ /*{{{*/
 static int checksum(const struct cpmInode *root, const char *name, int legacy)
 {
@@ -69,7 +97,11 @@ static int checksum(const struct cpmInode *root, const char *name, int legacy)
   }
 
   if (legacy) printf("-)FILE: %s CRC = %02X %02X\n",name+2,(crc>>8)&0xff,crc&0xff);
-  else printf("%-12s %04X\n",name+2,crc);
+  else
+  {
+    printName(name+2);
+    printf(" %04X\n",crc);
+  }
   return 0;
 }
 /*}}}*/
@@ -81,7 +113,7 @@ int main(int argc, char *argv[]) /*{{{*/
   const char *image;
   const char *format;
   const char *devopts=NULL;
-  int uppercase=0,legacy=0;
+  int legacy=0;
   int c,i,usage=0,exitcode=0;
   struct cpmSuperBlock drive;
   struct cpmInode root;
@@ -91,11 +123,10 @@ int main(int argc, char *argv[]) /*{{{*/
 
   /* parse options */ /*{{{*/
   if (!(format=getenv("CPMTOOLSFMT"))) format=FORMAT;
-  while ((c=getopt(argc,argv,"T:f:ulh?"))!=EOF) switch(c)
+  while ((c=getopt(argc,argv,"T:f:lh?"))!=EOF) switch(c)
   {
     case 'T': devopts=optarg; break;
     case 'f': format=optarg; break;
-    case 'u': uppercase=1; break;
     case 'l': legacy=1; break;
     case 'h':
     case '?': usage=1; break;
@@ -106,7 +137,7 @@ int main(int argc, char *argv[]) /*{{{*/
 
   if (usage)
   {
-    fprintf(stderr,"Usage: %s [-f format] [-T dsktype] [-u] [-l] image user:file ...\n",cmd);
+    fprintf(stderr,"Usage: %s [-f format] [-T dsktype] [-l] image user:file ...\n",cmd);
     exit(1);
   }
   /*}}}*/
@@ -116,7 +147,7 @@ int main(int argc, char *argv[]) /*{{{*/
     fprintf(stderr,"%s: cannot open %s (%s)\n",cmd,image,err);
     exit(1);
   }
-  if (cpmReadSuper(&drive,&root,format,uppercase)==-1)
+  if (cpmReadSuper(&drive,&root,format,1)==-1)
   {
     fprintf(stderr,"%s: cannot read superblock (%s)\n",cmd,boo);
     exit(1);

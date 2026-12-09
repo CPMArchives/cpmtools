@@ -1,0 +1,67 @@
+.TH CPMCRCK 1 "December 9, 2026" "CP/M tools" "User commands"
+.SH NAME \"{{{roff}}}\"{{{
+cpmcrck \- calculate CRCK 3.0 through 4.2 checksums for CP/M files
+.\"}}}
+.SH SYNOPSIS \"{{{
+.ad l
+.B cpmcrck
+.RB [ \-f
+.IR format ]
+.RB [ \-T
+.IR libdsk-type ]
+.RB [ \-u ]
+.I image
+.I user:file
+.RI [ user:file ...]
+.ad b
+.\"}}}
+.SH DESCRIPTION \"{{{
+\fBcpmcrck\fP calculates the 16-bit checksum used by Keith Petersen's
+CRCK versions 3.0 through 4.2 for files in a CP/M disk image.  The checksum
+is printed as two hexadecimal bytes in the order used by CRCK.
+.PP
+The
+.I user:file
+argument has the same form as in
+.IR cpmcp (1).
+The user number is part of the CP/M file name; for example,
+.B 0:*.COM
+selects all COM files in user area 0.  The
+.B *
+and
+.B ?
+characters may be used as wildcards.
+.PP
+The checksum is calculated over the CP/M file contents, including any
+record padding represented in the directory entry's file size.
+.\"}}}
+.SH OPTIONS \"{{{
+.IP "\fB\-f\fP \fIformat\fP"
+Use the given CP/M disk
+.I format
+instead of the default format.
+.IP "\fB\-T\fP \fIlibdsk-type\fP[\fB,\fP\fIlibdsk-format\fP]"
+Select a libdsk driver (requires cpmtools built with libdsk support).
+.IP "\fB\-u\fP"
+Show CP/M file names in upper case.
+.\"}}}
+.SH "RETURN VALUE" \"{{{
+Upon successful completion, exit code 0 is returned.  If any file cannot
+be found or read, exit code 1 is returned.
+.\"}}}
+.SH ENVIRONMENT \"{{{
+CPMTOOLSFMT     Default format
+.\"}}}
+.SH AUTHORS \"{{{
+This program is copyright 2026 CPMArchives.
+.PP
+This program is free software; you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation; either version 3 of the License, or
+(at your option) any later version.
+.\"}}}
+.SH "SEE ALSO" \"{{{
+.IR cpmcp (1),
+.IR cpmls (1),
+.IR cpm (5)
+.\"}}}

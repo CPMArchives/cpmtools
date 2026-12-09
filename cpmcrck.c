@@ -17,17 +17,14 @@ const char cmd[]="cpmcrck";
 /* crc16 -- calculate the checksum used by CRCK 3.0 through 4.2 */ /*{{{*/
 static unsigned int crc16(unsigned int crc, const unsigned char *buf, size_t count)
 {
-  size_t i;
+  unsigned int n;
 
   while (count--)
   {
-    crc^=(unsigned int)*buf++<<8;
-    for (i=0; i<8; ++i)
-    {
-      if (crc&0x8000) crc=(crc<<1)^0xa097;
-      else crc<<=1;
-      crc&=0xffff;
-    }
+    n=crc<<1;
+    n=(n&0xff00)|((n+*buf++)&0x00ff);
+    if (crc&0x8000) n^=0xa097;
+    crc=n;
   }
   return crc;
 }

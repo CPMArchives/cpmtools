@@ -100,7 +100,7 @@ static int checksum(const struct cpmInode *root, const char *name, int legacy)
   else
   {
     printName(name+2);
-    printf(" %04X\n",crc);
+    printf("   %04X\n",crc);
   }
   return 0;
 }
@@ -161,8 +161,8 @@ int main(int argc, char *argv[]) /*{{{*/
   }
   if (!legacy && gargc>0)
   {
-    printf("%-12s CRCK\n","Name");
-    printf("%-12s ----\n","------------");
+    printf("%-12s   CRCK\n","Name");
+    printf("%-12s   ----\n","------------");
   }
   for (i=0; i<gargc; ++i)
   {
